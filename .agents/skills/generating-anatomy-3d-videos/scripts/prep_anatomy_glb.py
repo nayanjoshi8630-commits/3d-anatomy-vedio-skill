@@ -158,6 +158,7 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
         "skin_or_excluded_system_meshes": 0,
         "nc_encumbered_meshes": 0,
         "not_in_view_layer": 0,
+        "empty_geometry_meshes": 0,
     }
 
     # 1. Unhide all collections and view-layer exclusions so nothing is silently skipped
@@ -189,6 +190,12 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
             continue
 
         if obj.type != "MESH":
+            continue
+
+        # Zero-polygon landmark markers (e.g., Z-Anatomy "(Medial lacunar node).l") never export
+        # but their origins would stretch the bounding box used for height normalization.
+        if len(obj.data.polygons) == 0:
+            to_remove.append((obj, "empty_geometry_meshes"))
             continue
 
         col_names = [c.name for c in obj.users_collection]

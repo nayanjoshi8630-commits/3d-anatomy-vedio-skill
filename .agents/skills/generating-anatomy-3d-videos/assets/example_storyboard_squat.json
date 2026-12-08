@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "male_bodyweight_squat",
+  "exercise_name": "Bodyweight Squat",
+  "sex": "male",
+  "resolution": "1080p",
+  "aspect": "16:9",
+  "fps": 30,
+  "backdrop": "dark",
+  "motion_source": {
+    "type": "mocap_library",
+    "provider": "mesh2motion_cc0",
+    "clip_path": "raw/motion/squat.glb",
+    "text_prompt": null,
+    "retarget_profile": "rigify"
+  },
+  "phases": [
+    {
+      "phase_name": "setup",
+      "start_frame": 1,
+      "end_frame": 30,
+      "camera": "anterior",
+      "primary_muscles": ["quadriceps"],
+      "narration": "Stand tall with feet shoulder-width apart.",
+      "peel_superficial": false,
+      "peel_mode": "none"
+    },
+    {
+      "phase_name": "eccentric",
+      "start_frame": 31,
+      "end_frame": 75,
+      "camera": "lateral_left",
+      "primary_muscles": ["quadriceps", "gluteus maximus"],
+      "synergist_muscles": ["biceps femoris"],
+      "narration": "Lower under control while the quadriceps lengthen.",
+      "peel_superficial": true,
+      "peel_mode": "fade"
+    },
+    {
+      "phase_name": "concentric",
+      "start_frame": 76,
+      "end_frame": 120,
+      "camera": "three_quarter",
+      "primary_muscles": ["quadriceps", "gluteus maximus"],
+      "narration": "Drive up through the heels to stand.",
+      "callout_note": "Knees track over toes",
+      "peel_superficial": false,
+      "peel_mode": "none"
+    }
+  ]
+}

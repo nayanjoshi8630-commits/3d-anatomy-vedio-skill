@@ -207,9 +207,14 @@ def main() -> int:
 
     muscles_by_id, term_to_muscle, term_to_group = build_lookup_indices(crosswalk)
 
-    raw_query = normalize_text(args.query)
-    safe_query = raw_query.replace("left and right", "bilateral")
-    clauses = [c.strip() for c in re.split(r"[,;+]|\band\b", safe_query) if c.strip()]
+    # Split on separators BEFORE normalizing: normalize_text() turns "," ";" "+" into spaces.
+    raw_query = args.query.lower().strip()
+    safe_query = re.sub(r"\bleft and right\b", "bilateral", raw_query)
+    clauses = [
+        normalize_text(c)
+        for c in re.split(r"[,;+]|\band\b", safe_query)
+        if normalize_text(c)
+    ]
 
     resolved_items = []
     seen_keys = set()

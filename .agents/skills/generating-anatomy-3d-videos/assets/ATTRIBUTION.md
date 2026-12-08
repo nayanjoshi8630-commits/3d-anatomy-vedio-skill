@@ -8,7 +8,10 @@ Each sex is a separate, license-isolated atlas. Never merge them into one file.
   "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan" (Kousaku Okubo).
 - Processing: `prep_anatomy_glb.py --publishable` (skin, labels and non-commercial structures removed:
   inner ear, kidney, white matter), normalized to 1.75 m. Musculoskeletal system only.
-- 2,500 individually named meshes; works with `resolve_anatomy.py` (TA2 / FMA / UBERON).
+- 1,370 individually named meshes (muscles, bones, ligaments); works with `resolve_anatomy.py` (TA2 / FMA / UBERON).
+- Known quirk: this file was normalized before `prep_anatomy_glb.py` ignored zero-geometry landmark markers, so the
+  body stands ~1.51 m tall with soles at z=0.20 m instead of 1.75 m at z=0. All scripts measure real bounds, so
+  renders and `apply_motion.py` are unaffected. Regenerate with the current prep script to get exact 1.75 m.
 - Derivatives must be shared under CC BY-SA 4.0.
 
 ## Female: `female_musculature.glb` (CC BY 4.0)

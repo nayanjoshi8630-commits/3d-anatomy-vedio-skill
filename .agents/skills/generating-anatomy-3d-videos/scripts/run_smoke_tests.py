@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Offline end-to-end validation harness for generating-anatomy-3d-videos.
 
-Verifies all 6 chunks right after unzipping into a repository:
+Verifies all 7 chunks right after unzipping into a repository:
   1. SKILL.md frontmatter compliance, < 500 lines, < 1,024-char description
   2. All bundled Python scripts parse cleanly and respond to --help
   3. Male & female anatomy resolution + fail-closed MISSING_STRUCTURE & SEX_MISMATCH
   4. Non-crossing two-sided boundary label solver (0 crossings)
+  5. Storyboard validation, job-state lifecycle (3-retry escalation) and resolver separators
+  6. apply_motion.py synthetic-skeleton self-test (skipped when bpy/Blender is unavailable)
 """
 
 import ast
@@ -54,6 +56,9 @@ def check_scripts() -> list[str]:
         "peel_and_project.py",
         "layout_labels.py",
         "qc_media.py",
+        "apply_motion.py",
+        "job_tracker.py",
+        "validate_storyboard.py",
     ]
     verified = []
     for fname in expected:
@@ -118,6 +123,51 @@ def check_label_layout() -> dict:
         return out
 
 
+def check_orchestration() -> dict:
+    py = sys.executable
+    scripts = SCRIPT_DIR
+    assets = os.path.join(SKILL_ROOT, "assets")
+
+    # Resolver must honor "," ";" "+" separators (regression: normalize-before-split bug)
+    for q in ("quadriceps, gluteus maximus", "quadriceps; gluteus maximus", "quadriceps + gluteus maximus"):
+        r = subprocess.run([py, os.path.join(scripts, "resolve_anatomy.py"), "--query", q, "--sex", "male"],
+                           capture_output=True, text=True, check=False)
+        assert r.returncode == 0 and json.loads(r.stdout)["structure_count"] >= 2, f"separator query failed: {q}"
+
+    sb = os.path.join(assets, "example_storyboard_squat.json")
+    inv = os.path.join(assets, "mesh_inventory_male.json")
+    r = subprocess.run([py, os.path.join(scripts, "validate_storyboard.py"), "--storyboard", sb, "--verify-muscles", "--inventory", inv],
+                       capture_output=True, text=True, check=False)
+    assert r.returncode == 0 and json.loads(r.stdout)["status"] == "pass", r.stdout + r.stderr
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        state = os.path.join(tmpdir, "jobs_state.json")
+        jt = [py, os.path.join(scripts, "job_tracker.py"), "--state", state]
+        r = subprocess.run(jt + ["add", "--job-id", "smoke_job", "--exercise", "Smoke", "--sex", "male"], capture_output=True, text=True, check=False)
+        assert r.returncode == 0, r.stderr
+        codes = []
+        for _ in range(3):
+            c = subprocess.run(jt + ["claim"], capture_output=True, text=True, check=False)
+            assert c.returncode == 0, c.stderr
+            w = subprocess.run(jt + ["rework", "--job-id", "smoke_job", "--reason", "x", "--fix", "y"], capture_output=True, text=True, check=False)
+            codes.append(w.returncode)
+        assert codes == [0, 0, 2], f"expected escalation on 3rd rework, got {codes}"
+    return {"storyboard": "pass", "rework_exit_codes": codes}
+
+
+def check_apply_motion_selftest() -> dict:
+    try:
+        import bpy  # noqa: F401
+    except ImportError:
+        return {"status": "skipped", "reason": "bpy not importable in this interpreter"}
+    r = subprocess.run([sys.executable, os.path.join(SCRIPT_DIR, "apply_motion.py"), "--self-test"],
+                       capture_output=True, text=True, check=False)
+    text = r.stdout[r.stdout.index("{"):] if "{" in r.stdout else r.stdout
+    out = json.loads(text)
+    assert out["status"] == "ok", f"apply_motion self-test failed: {out}"
+    return {"status": "ok", "checks": len(out["self_test"])}
+
+
 def main() -> int:
     report = {
         "status": "ok",
@@ -125,6 +175,8 @@ def main() -> int:
         "scripts_verified": check_scripts(),
         "dual_sex_resolution": check_dual_sex_resolution(),
         "label_layout": check_label_layout(),
+        "orchestration": check_orchestration(),
+        "apply_motion_self_test": check_apply_motion_selftest(),
     }
     print(json.dumps(report, indent=2))
     return 0

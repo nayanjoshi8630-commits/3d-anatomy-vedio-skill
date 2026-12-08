@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3D Anatomy Exercise Explainer Storyboard",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "exercise_name",
+    "sex",
+    "resolution",
+    "fps",
+    "motion_source",
+    "phases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "exercise_name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "resolution": {
+      "type": "string",
+      "enum": [
+        "1080p",
+        "4k",
+        "shorts_1080p",
+        "preview_720p"
+      ]
+    },
+    "aspect": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16"
+      ]
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        24,
+        30,
+        60
+      ]
+    },
+    "backdrop": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "white",
+        "transparent"
+      ]
+    },
+    "motion_source": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "mocap_library",
+            "text_to_motion",
+            "video_mocap",
+            "static_turntable"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "description": "e.g., mesh2motion_cc0, cmu_mocap_bvh, mixamo, hy_motion_1_0, flowhmr, cinevva, quickmagic, none"
+        },
+        "clip_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Relative path to .bvh, .fbx, or .glb motion clip when using skeletal animation."
+        },
+        "text_prompt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Concrete physical-verb prompt when type is text_to_motion."
+        },
+        "retarget_profile": {
+          "type": "string",
+          "enum": [
+            "mixamo_rig",
+            "cmu_bvh",
+            "smpl_hy_motion",
+            "rigify",
+            "none"
+          ]
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "phase_name",
+          "start_frame",
+          "end_frame",
+          "camera",
+          "primary_muscles",
+          "narration"
+        ],
+        "properties": {
+          "phase_name": {
+            "type": "string",
+            "enum": [
+              "setup",
+              "eccentric",
+              "isometric",
+              "concentric",
+              "overview",
+              "recap"
+            ]
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "orbit",
+              "anterior",
+              "posterior",
+              "lateral_left",
+              "lateral_right",
+              "three_quarter",
+              "zoom"
+            ]
+          },
+          "primary_muscles": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "synergist_muscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "peel_superficial": {
+            "type": "boolean"
+          },
+          "peel_mode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "fade",
+              "clip_plane"
+            ]
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "callout_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
