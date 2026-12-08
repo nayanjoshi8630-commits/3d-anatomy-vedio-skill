@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "sex": "female",
+  "atlas_id": "sketchfab-gadzhiev-female-muscular-anatomy-study",
+  "license": "CC BY 4.0",
+  "publishable_filtered": false,
+  "license_isolated": true,
+  "attribution": "Female Body Muscular System - Anatomy Study by Ruslan Gadzhiev (https://sketchfab.com/ruslangadzhiev), CC BY 4.0",
+  "source_url": "https://sketchfab.com/3d-models/female-body-muscular-system-anatomy-study-9a596b6c24b344bfbe6bb5246290df0e",
+  "generated_at_utc": "2026-12-08T06:10:42.707698+00:00",
+  "files": {
+    "glb": "female_musculature.glb",
+    "glb_sha256": "68fc54c617bd493f9766a8be177f92bc3203d78d3251781982b06a1f2f16fb65",
+    "blend": null
+  },
+  "stats": {
+    "mesh_count": 3,
+    "triangle_count": 251176,
+    "original_height_units": 15.8757,
+    "normalized_height_m": 1.65,
+    "removed": {
+      "non_mesh_objects": 0,
+      "text_and_label_meshes": 0,
+      "skin_or_excluded_system_meshes": 0,
+      "nc_encumbered_meshes": 0,
+      "not_in_view_layer": 0
+    }
+  }
+}

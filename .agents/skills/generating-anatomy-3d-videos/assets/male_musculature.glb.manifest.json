@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "sex": "male",
+  "atlas_id": "z-anatomy",
+  "license": "CC BY-SA 4.0",
+  "publishable_filtered": true,
+  "license_isolated": true,
+  "attribution": "BodyParts3D, The Database Center for Life Science, CC-BY-SA 2.1 Japan; Z-Anatomy, The libre 3D atlas of anatomy, CC-BY-SA 4.0 (Gauthier Kervyn, Marcin Zielinski)",
+  "source_url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+  "generated_at_utc": "2026-12-08T06:09:39.582705+00:00",
+  "files": {
+    "glb": "male_musculature.glb",
+    "glb_sha256": "41ffdfcc2d102789a8a393c405f98a888c7e52623a62de7c82ea3947e995648b",
+    "blend": null
+  },
+  "stats": {
+    "mesh_count": 2500,
+    "triangle_count": 2892216,
+    "original_height_units": 1.9716,
+    "normalized_height_m": 1.75,
+    "removed": {
+      "non_mesh_objects": 2611,
+      "text_and_label_meshes": 24,
+      "skin_or_excluded_system_meshes": 1994,
+      "nc_encumbered_meshes": 50,
+      "not_in_view_layer": 1
+    }
+  }
+}

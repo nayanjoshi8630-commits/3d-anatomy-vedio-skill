@@ -1,3 +1,5 @@
 raw/
 output/
 *.zip
+__pycache__/
+*.pyc

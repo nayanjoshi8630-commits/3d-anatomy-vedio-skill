@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "sex": "female",
+  "source_file": "female_musculature.glb",
+  "generated_at_utc": "2026-12-08T06:10:42.931564+00:00",
+  "summary": {
+    "total_meshes": 3,
+    "total_triangles": 251176,
+    "laterality_counts": {
+      "left": 0,
+      "right": 0,
+      "midline_or_unspecified": 3
+    }
+  },
+  "meshes": [
+    {
+      "mesh_name": "Object_2",
+      "base_name": "Object_2",
+      "laterality": "midline_or_unspecified",
+      "hierarchy": "Object_2",
+      "vertices": 65856,
+      "triangles": 108784
+    },
+    {
+      "mesh_name": "Object_3",
+      "base_name": "Object_3",
+      "laterality": "midline_or_unspecified",
+      "hierarchy": "Object_3",
+      "vertices": 65708,
+      "triangles": 105993
+    },
+    {
+      "mesh_name": "Object_4",
+      "base_name": "Object_4",
+      "laterality": "midline_or_unspecified",
+      "hierarchy": "Object_4",
+      "vertices": 40182,
+      "triangles": 36399
+    }
+  ]
+}

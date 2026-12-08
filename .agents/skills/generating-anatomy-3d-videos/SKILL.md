@@ -62,3 +62,9 @@ python3 scripts/qc_media.py   --input output/final_anatomy.mp4   --aspect 16:9  
 - `layout_labels.py` exited `0` with `total_leader_crossings == 0`.
 - `qc_media.py` exited `0` (`h264`, `yuv420p`, `bt709`, `tv` range, black frames <= 8%, silence <= 12%).
 - Upstream atlas attribution (FIPAT TA2 + selected male/female dataset license) is preserved.
+
+## Bundled Atlases
+`assets/male_musculature.glb` (Z-Anatomy, CC BY-SA 4.0, 2,500 named meshes) and `assets/female_musculature.glb`
+(Gadzhiev, CC BY 4.0, 3 unnamed meshes) ship with matching `.manifest.json` and `mesh_inventory_<sex>.json`.
+Per-muscle work (Steps 3-5) is male-only until a named-mesh female atlas is added; female currently supports
+whole-body renders. Credits and limits: `assets/ATTRIBUTION.md`.

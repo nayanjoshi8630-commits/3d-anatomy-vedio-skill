@@ -106,6 +106,16 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="Keep non-musculoskeletal internal organs instead of isolating musculoskeletal systems.",
     )
     parser.add_argument(
+        "--attribution",
+        default=None,
+        help='Attribution string preserved in the manifest (e.g., "Z-Anatomy - CC-BY-SA 4.0; BodyParts3D").',
+    )
+    parser.add_argument(
+        "--source-url",
+        default=None,
+        help="Upstream source URL recorded in the manifest.",
+    )
+    parser.add_argument(
         "--rotate-x-deg",
         type=float,
         default=0.0,
@@ -147,6 +157,7 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
         "text_and_label_meshes": 0,
         "skin_or_excluded_system_meshes": 0,
         "nc_encumbered_meshes": 0,
+        "not_in_view_layer": 0,
     }
 
     # 1. Unhide all collections and view-layer exclusions so nothing is silently skipped
@@ -162,9 +173,16 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
 
     unexclude_layer_collections(bpy.context.view_layer.layer_collection)
 
-    # 2. Identify objects to remove
+    # 2. Identify objects to remove. Objects that exist in the file but are not linked
+    # into the active view layer (orphaned/unlinked collections) cannot be selected or
+    # exported; drop them instead of crashing in select_set().
+    layer_objects = set(bpy.context.view_layer.objects)
     to_remove = []
     for obj in list(bpy.data.objects):
+        if obj not in layer_objects:
+            to_remove.append((obj, "not_in_view_layer"))
+            continue
+
         # Purge FONT, CURVE, EMPTY label holders, cameras, lights
         if obj.type in {"FONT", "CURVE", "SURFACE", "META", "GPENCIL", "GREASEPENCIL"}:
             to_remove.append((obj, "non_mesh_objects"))
@@ -219,6 +237,12 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
         obj.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+
+    # Mirrored L/R parts (e.g., Z-Anatomy ".l"/".r") share mesh data; transform_apply
+    # refuses multi-user data, so give every object its own mesh copy first.
+    for obj in meshes:
+        if obj.data.users > 1:
+            obj.data = obj.data.copy()
 
     # Optional upright rotation (e.g., supine -> standing)
     if abs(args.rotate_x_deg) > 1e-6:
@@ -293,6 +317,8 @@ def run_blender_prep(args: argparse.Namespace) -> dict:
         "license": args.license_spdx,
         "publishable_filtered": bool(args.publishable),
         "license_isolated": True,
+        "attribution": args.attribution,
+        "source_url": args.source_url,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "files": {
             "glb": os.path.basename(out_glb),
