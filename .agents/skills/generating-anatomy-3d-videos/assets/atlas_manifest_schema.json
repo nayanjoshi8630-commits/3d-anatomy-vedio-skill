@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "License-Isolated Anatomy Atlas Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sex",
+    "atlas_id",
+    "license",
+    "publishable_filtered",
+    "license_isolated",
+    "files",
+    "stats"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "atlas_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publishable_filtered": {
+      "type": "boolean"
+    },
+    "license_isolated": {
+      "type": "boolean",
+      "const": true
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "glb",
+        "glb_sha256"
+      ],
+      "properties": {
+        "glb": {
+          "type": "string"
+        },
+        "glb_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "blend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "mesh_count",
+        "triangle_count",
+        "normalized_height_m"
+      ],
+      "properties": {
+        "mesh_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "triangle_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_height_units": {
+          "type": "number"
+        },
+        "normalized_height_m": {
+          "type": "number"
+        },
+        "removed": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

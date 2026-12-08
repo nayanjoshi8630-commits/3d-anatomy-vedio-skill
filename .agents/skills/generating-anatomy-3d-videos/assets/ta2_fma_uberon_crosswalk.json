@@ -1,0 +1,1446 @@
+{
+  "schema_version": "1.0.0",
+  "attribution": "Terminologia Anatomica (TA2, FIPAT 2019; individual terms public domain), Foundational Model of Anatomy (FMA), and UBERON (CC BY 3.0).",
+  "muscles": [
+    {
+      "id": "sternocleidomastoid",
+      "ta2_id": "2040",
+      "latin_name": "Musculus sternocleidomastoideus",
+      "english_name": "Sternocleidomastoid muscle",
+      "fma_id": "FMA:13407",
+      "uberon_id": "UBERON:0001096",
+      "region": "neck",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "scm",
+        "sternocleidomastoid",
+        "neck flexor"
+      ],
+      "mesh_aliases": [
+        "Sternocleidomastoid muscle",
+        "Sternocleidomastoid"
+      ]
+    },
+    {
+      "id": "platysma",
+      "ta2_id": "2039",
+      "latin_name": "Platysma",
+      "english_name": "Platysma",
+      "fma_id": "FMA:45738",
+      "uberon_id": "UBERON:0001095",
+      "region": "neck",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "platysma"
+      ],
+      "mesh_aliases": [
+        "Platysma"
+      ]
+    },
+    {
+      "id": "masseter",
+      "ta2_id": "2103",
+      "latin_name": "Musculus masseter",
+      "english_name": "Masseter",
+      "fma_id": "FMA:48996",
+      "uberon_id": "UBERON:0001597",
+      "region": "head",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "masseter",
+        "jaw muscle"
+      ],
+      "mesh_aliases": [
+        "Masseter",
+        "Masseter muscle"
+      ]
+    },
+    {
+      "id": "temporalis",
+      "ta2_id": "2106",
+      "latin_name": "Musculus temporalis",
+      "english_name": "Temporalis",
+      "fma_id": "FMA:49006",
+      "uberon_id": "UBERON:0001598",
+      "region": "head",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "temporalis",
+        "temporal muscle"
+      ],
+      "mesh_aliases": [
+        "Temporalis",
+        "Temporal muscle"
+      ]
+    },
+    {
+      "id": "pectoralis_major",
+      "ta2_id": "2310",
+      "latin_name": "Musculus pectoralis major",
+      "english_name": "Pectoralis major",
+      "fma_id": "FMA:9627",
+      "uberon_id": "UBERON:0001470",
+      "region": "thorax",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "pecs",
+        "pec major",
+        "pectoralis major",
+        "chest",
+        "pectorals"
+      ],
+      "mesh_aliases": [
+        "Pectoralis major",
+        "Pectoralis major muscle"
+      ]
+    },
+    {
+      "id": "pectoralis_minor",
+      "ta2_id": "2314",
+      "latin_name": "Musculus pectoralis minor",
+      "english_name": "Pectoralis minor",
+      "fma_id": "FMA:13109",
+      "uberon_id": "UBERON:0001471",
+      "region": "thorax",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "pec minor",
+        "pectoralis minor"
+      ],
+      "mesh_aliases": [
+        "Pectoralis minor",
+        "Pectoralis minor muscle"
+      ]
+    },
+    {
+      "id": "serratus_anterior",
+      "ta2_id": "2316",
+      "latin_name": "Musculus serratus anterior",
+      "english_name": "Serratus anterior",
+      "fma_id": "FMA:13397",
+      "uberon_id": "UBERON:0001472",
+      "region": "thorax",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "serratus",
+        "serratus anterior",
+        "boxer muscle"
+      ],
+      "mesh_aliases": [
+        "Serratus anterior",
+        "Serratus anterior muscle"
+      ]
+    },
+    {
+      "id": "external_intercostal",
+      "ta2_id": "2320",
+      "latin_name": "Musculi intercostales externi",
+      "english_name": "External intercostal muscle",
+      "fma_id": "FMA:74082",
+      "uberon_id": "UBERON:0008596",
+      "region": "thorax",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "intercostals",
+        "external intercostals",
+        "rib muscles"
+      ],
+      "mesh_aliases": [
+        "External intercostal muscle",
+        "External intercostal"
+      ]
+    },
+    {
+      "id": "diaphragm",
+      "ta2_id": "2335",
+      "latin_name": "Diaphragma",
+      "english_name": "Diaphragm",
+      "fma_id": "FMA:13295",
+      "uberon_id": "UBERON:0001103",
+      "region": "thorax",
+      "layer": "deep",
+      "laterality_mode": "midline",
+      "sex": "both",
+      "synonyms": [
+        "diaphragm",
+        "thoracic diaphragm"
+      ],
+      "mesh_aliases": [
+        "Diaphragm",
+        "Thoracic diaphragm"
+      ]
+    },
+    {
+      "id": "trapezius",
+      "ta2_id": "2240",
+      "latin_name": "Musculus trapezius",
+      "english_name": "Trapezius",
+      "fma_id": "FMA:9626",
+      "uberon_id": "UBERON:0002380",
+      "region": "back",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "traps",
+        "trapezius",
+        "upper back"
+      ],
+      "mesh_aliases": [
+        "Trapezius",
+        "Trapezius muscle"
+      ]
+    },
+    {
+      "id": "latissimus_dorsi",
+      "ta2_id": "2244",
+      "latin_name": "Musculus latissimus dorsi",
+      "english_name": "Latissimus dorsi",
+      "fma_id": "FMA:13357",
+      "uberon_id": "UBERON:0001476",
+      "region": "back",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "lats",
+        "latissimus",
+        "latissimus dorsi"
+      ],
+      "mesh_aliases": [
+        "Latissimus dorsi",
+        "Latissimus dorsi muscle"
+      ]
+    },
+    {
+      "id": "rhomboid_major",
+      "ta2_id": "2245",
+      "latin_name": "Musculus rhomboideus major",
+      "english_name": "Rhomboid major",
+      "fma_id": "FMA:13379",
+      "uberon_id": "UBERON:0001479",
+      "region": "back",
+      "layer": "intermediate",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "rhomboid major",
+        "rhomboids"
+      ],
+      "mesh_aliases": [
+        "Rhomboid major",
+        "Rhomboid major muscle"
+      ]
+    },
+    {
+      "id": "rhomboid_minor",
+      "ta2_id": "2246",
+      "latin_name": "Musculus rhomboideus minor",
+      "english_name": "Rhomboid minor",
+      "fma_id": "FMA:13380",
+      "uberon_id": "UBERON:0001480",
+      "region": "back",
+      "layer": "intermediate",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "rhomboid minor"
+      ],
+      "mesh_aliases": [
+        "Rhomboid minor",
+        "Rhomboid minor muscle"
+      ]
+    },
+    {
+      "id": "levator_scapulae",
+      "ta2_id": "2247",
+      "latin_name": "Musculus levator scapulae",
+      "english_name": "Levator scapulae",
+      "fma_id": "FMA:32519",
+      "uberon_id": "UBERON:0001481",
+      "region": "back",
+      "layer": "intermediate",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "levator scapulae"
+      ],
+      "mesh_aliases": [
+        "Levator scapulae",
+        "Levator scapulae muscle"
+      ]
+    },
+    {
+      "id": "iliocostalis",
+      "ta2_id": "2258",
+      "latin_name": "Musculus iliocostalis",
+      "english_name": "Iliocostalis",
+      "fma_id": "FMA:77177",
+      "uberon_id": "UBERON:0002251",
+      "region": "back",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "iliocostalis"
+      ],
+      "mesh_aliases": [
+        "Iliocostalis",
+        "Iliocostalis lumborum",
+        "Iliocostalis thoracis"
+      ]
+    },
+    {
+      "id": "longissimus",
+      "ta2_id": "2262",
+      "latin_name": "Musculus longissimus",
+      "english_name": "Longissimus",
+      "fma_id": "FMA:77178",
+      "uberon_id": "UBERON:0002252",
+      "region": "back",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "longissimus"
+      ],
+      "mesh_aliases": [
+        "Longissimus",
+        "Longissimus thoracis"
+      ]
+    },
+    {
+      "id": "spinalis",
+      "ta2_id": "2266",
+      "latin_name": "Musculus spinalis",
+      "english_name": "Spinalis",
+      "fma_id": "FMA:77179",
+      "uberon_id": "UBERON:0002253",
+      "region": "back",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "spinalis"
+      ],
+      "mesh_aliases": [
+        "Spinalis",
+        "Spinalis thoracis"
+      ]
+    },
+    {
+      "id": "multifidus",
+      "ta2_id": "2277",
+      "latin_name": "Musculi multifidi",
+      "english_name": "Multifidus",
+      "fma_id": "FMA:22730",
+      "uberon_id": "UBERON:0008450",
+      "region": "back",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "multifidus",
+        "multifidi"
+      ],
+      "mesh_aliases": [
+        "Multifidus",
+        "Multifidus muscle"
+      ]
+    },
+    {
+      "id": "deltoid",
+      "ta2_id": "2468",
+      "latin_name": "Musculus deltoideus",
+      "english_name": "Deltoid",
+      "fma_id": "FMA:32521",
+      "uberon_id": "UBERON:0001483",
+      "region": "shoulder",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "delts",
+        "deltoid",
+        "deltoids",
+        "shoulder"
+      ],
+      "mesh_aliases": [
+        "Deltoid",
+        "Deltoid muscle"
+      ]
+    },
+    {
+      "id": "supraspinatus",
+      "ta2_id": "2472",
+      "latin_name": "Musculus supraspinatus",
+      "english_name": "Supraspinatus",
+      "fma_id": "FMA:32545",
+      "uberon_id": "UBERON:0001484",
+      "region": "shoulder",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "supraspinatus"
+      ],
+      "mesh_aliases": [
+        "Supraspinatus",
+        "Supraspinatus muscle"
+      ]
+    },
+    {
+      "id": "infraspinatus",
+      "ta2_id": "2473",
+      "latin_name": "Musculus infraspinatus",
+      "english_name": "Infraspinatus",
+      "fma_id": "FMA:32546",
+      "uberon_id": "UBERON:0001485",
+      "region": "shoulder",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "infraspinatus"
+      ],
+      "mesh_aliases": [
+        "Infraspinatus",
+        "Infraspinatus muscle"
+      ]
+    },
+    {
+      "id": "teres_minor",
+      "ta2_id": "2474",
+      "latin_name": "Musculus teres minor",
+      "english_name": "Teres minor",
+      "fma_id": "FMA:32548",
+      "uberon_id": "UBERON:0001486",
+      "region": "shoulder",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "teres minor"
+      ],
+      "mesh_aliases": [
+        "Teres minor",
+        "Teres minor muscle"
+      ]
+    },
+    {
+      "id": "teres_major",
+      "ta2_id": "2475",
+      "latin_name": "Musculus teres major",
+      "english_name": "Teres major",
+      "fma_id": "FMA:32549",
+      "uberon_id": "UBERON:0001487",
+      "region": "shoulder",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "teres major"
+      ],
+      "mesh_aliases": [
+        "Teres major",
+        "Teres major muscle"
+      ]
+    },
+    {
+      "id": "subscapularis",
+      "ta2_id": "2476",
+      "latin_name": "Musculus subscapularis",
+      "english_name": "Subscapularis",
+      "fma_id": "FMA:13413",
+      "uberon_id": "UBERON:0001488",
+      "region": "shoulder",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "subscapularis"
+      ],
+      "mesh_aliases": [
+        "Subscapularis",
+        "Subscapularis muscle"
+      ]
+    },
+    {
+      "id": "biceps_brachii",
+      "ta2_id": "2479",
+      "latin_name": "Musculus biceps brachii",
+      "english_name": "Biceps brachii",
+      "fma_id": "FMA:37670",
+      "uberon_id": "UBERON:0001507",
+      "region": "arm",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "biceps",
+        "bicep",
+        "biceps brachii"
+      ],
+      "mesh_aliases": [
+        "Biceps brachii",
+        "Biceps brachii muscle"
+      ]
+    },
+    {
+      "id": "brachialis",
+      "ta2_id": "2483",
+      "latin_name": "Musculus brachialis",
+      "english_name": "Brachialis",
+      "fma_id": "FMA:37673",
+      "uberon_id": "UBERON:0001508",
+      "region": "arm",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "brachialis"
+      ],
+      "mesh_aliases": [
+        "Brachialis",
+        "Brachialis muscle"
+      ]
+    },
+    {
+      "id": "coracobrachialis",
+      "ta2_id": "2482",
+      "latin_name": "Musculus coracobrachialis",
+      "english_name": "Coracobrachialis",
+      "fma_id": "FMA:37664",
+      "uberon_id": "UBERON:0001510",
+      "region": "arm",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "coracobrachialis"
+      ],
+      "mesh_aliases": [
+        "Coracobrachialis",
+        "Coracobrachialis muscle"
+      ]
+    },
+    {
+      "id": "triceps_brachii",
+      "ta2_id": "2485",
+      "latin_name": "Musculus triceps brachii",
+      "english_name": "Triceps brachii",
+      "fma_id": "FMA:37688",
+      "uberon_id": "UBERON:0001509",
+      "region": "arm",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "triceps",
+        "tricep",
+        "triceps brachii"
+      ],
+      "mesh_aliases": [
+        "Triceps brachii",
+        "Triceps brachii muscle"
+      ]
+    },
+    {
+      "id": "brachioradialis",
+      "ta2_id": "2507",
+      "latin_name": "Musculus brachioradialis",
+      "english_name": "Brachioradialis",
+      "fma_id": "FMA:38485",
+      "uberon_id": "UBERON:0001523",
+      "region": "forearm",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "brachioradialis",
+        "forearm"
+      ],
+      "mesh_aliases": [
+        "Brachioradialis",
+        "Brachioradialis muscle"
+      ]
+    },
+    {
+      "id": "flexor_carpi_radialis",
+      "ta2_id": "2493",
+      "latin_name": "Musculus flexor carpi radialis",
+      "english_name": "Flexor carpi radialis",
+      "fma_id": "FMA:38459",
+      "uberon_id": "UBERON:0001514",
+      "region": "forearm",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "flexor carpi radialis",
+        "wrist flexor"
+      ],
+      "mesh_aliases": [
+        "Flexor carpi radialis",
+        "Flexor carpi radialis muscle"
+      ]
+    },
+    {
+      "id": "extensor_digitorum",
+      "ta2_id": "2510",
+      "latin_name": "Musculus extensor digitorum",
+      "english_name": "Extensor digitorum",
+      "fma_id": "FMA:38500",
+      "uberon_id": "UBERON:0001526",
+      "region": "forearm",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "extensor digitorum",
+        "forearm extensor"
+      ],
+      "mesh_aliases": [
+        "Extensor digitorum",
+        "Extensor digitorum muscle"
+      ]
+    },
+    {
+      "id": "rectus_abdominis",
+      "ta2_id": "2349",
+      "latin_name": "Musculus rectus abdominis",
+      "english_name": "Rectus abdominis",
+      "fma_id": "FMA:9628",
+      "uberon_id": "UBERON:0002382",
+      "region": "abdomen",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "abs",
+        "six pack",
+        "rectus abdominis",
+        "abdominals"
+      ],
+      "mesh_aliases": [
+        "Rectus abdominis",
+        "Rectus abdominis muscle"
+      ]
+    },
+    {
+      "id": "external_oblique",
+      "ta2_id": "2352",
+      "latin_name": "Musculus obliquus externus abdominis",
+      "english_name": "External oblique",
+      "fma_id": "FMA:13335",
+      "uberon_id": "UBERON:0002381",
+      "region": "abdomen",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "obliques",
+        "external oblique",
+        "abdominal external oblique"
+      ],
+      "mesh_aliases": [
+        "External oblique",
+        "External abdominal oblique",
+        "External oblique muscle"
+      ]
+    },
+    {
+      "id": "internal_oblique",
+      "ta2_id": "2356",
+      "latin_name": "Musculus obliquus internus abdominis",
+      "english_name": "Internal oblique",
+      "fma_id": "FMA:13336",
+      "uberon_id": "UBERON:0002383",
+      "region": "abdomen",
+      "layer": "intermediate",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "internal oblique",
+        "abdominal internal oblique"
+      ],
+      "mesh_aliases": [
+        "Internal oblique",
+        "Internal abdominal oblique",
+        "Internal oblique muscle"
+      ]
+    },
+    {
+      "id": "transversus_abdominis",
+      "ta2_id": "2359",
+      "latin_name": "Musculus transversus abdominis",
+      "english_name": "Transversus abdominis",
+      "fma_id": "FMA:15570",
+      "uberon_id": "UBERON:0002384",
+      "region": "abdomen",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "tva",
+        "transverse abdominis",
+        "transversus abdominis",
+        "deep core"
+      ],
+      "mesh_aliases": [
+        "Transversus abdominis",
+        "Transverse abdominal muscle"
+      ]
+    },
+    {
+      "id": "quadratus_lumborum",
+      "ta2_id": "2362",
+      "latin_name": "Musculus quadratus lumborum",
+      "english_name": "Quadratus lumborum",
+      "fma_id": "FMA:15569",
+      "uberon_id": "UBERON:0002385",
+      "region": "abdomen",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "ql",
+        "quadratus lumborum"
+      ],
+      "mesh_aliases": [
+        "Quadratus lumborum",
+        "Quadratus lumborum muscle"
+      ]
+    },
+    {
+      "id": "gluteus_maximus",
+      "ta2_id": "2601",
+      "latin_name": "Musculus gluteus maximus",
+      "english_name": "Gluteus maximus",
+      "fma_id": "FMA:22314",
+      "uberon_id": "UBERON:0001369",
+      "region": "pelvis",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "glutes",
+        "gluteus maximus",
+        "buttocks",
+        "butt"
+      ],
+      "mesh_aliases": [
+        "Gluteus maximus",
+        "Gluteus maximus muscle"
+      ]
+    },
+    {
+      "id": "gluteus_medius",
+      "ta2_id": "2602",
+      "latin_name": "Musculus gluteus medius",
+      "english_name": "Gluteus medius",
+      "fma_id": "FMA:22315",
+      "uberon_id": "UBERON:0001370",
+      "region": "pelvis",
+      "layer": "intermediate",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "gluteus medius",
+        "side glute"
+      ],
+      "mesh_aliases": [
+        "Gluteus medius",
+        "Gluteus medius muscle"
+      ]
+    },
+    {
+      "id": "gluteus_minimus",
+      "ta2_id": "2603",
+      "latin_name": "Musculus gluteus minimus",
+      "english_name": "Gluteus minimus",
+      "fma_id": "FMA:22317",
+      "uberon_id": "UBERON:0001371",
+      "region": "pelvis",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "gluteus minimus"
+      ],
+      "mesh_aliases": [
+        "Gluteus minimus",
+        "Gluteus minimus muscle"
+      ]
+    },
+    {
+      "id": "tensor_fasciae_latae",
+      "ta2_id": "2604",
+      "latin_name": "Musculus tensor fasciae latae",
+      "english_name": "Tensor fasciae latae",
+      "fma_id": "FMA:22423",
+      "uberon_id": "UBERON:0001372",
+      "region": "pelvis",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "tfl",
+        "tensor fasciae latae"
+      ],
+      "mesh_aliases": [
+        "Tensor fasciae latae",
+        "Tensor fasciae latae muscle"
+      ]
+    },
+    {
+      "id": "piriformis",
+      "ta2_id": "2605",
+      "latin_name": "Musculus piriformis",
+      "english_name": "Piriformis",
+      "fma_id": "FMA:19082",
+      "uberon_id": "UBERON:0001373",
+      "region": "pelvis",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "piriformis"
+      ],
+      "mesh_aliases": [
+        "Piriformis",
+        "Piriformis muscle"
+      ]
+    },
+    {
+      "id": "psoas_major",
+      "ta2_id": "2598",
+      "latin_name": "Musculus psoas major",
+      "english_name": "Psoas major",
+      "fma_id": "FMA:18060",
+      "uberon_id": "UBERON:0001366",
+      "region": "pelvis",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "psoas",
+        "psoas major",
+        "hip flexor"
+      ],
+      "mesh_aliases": [
+        "Psoas major",
+        "Psoas major muscle"
+      ]
+    },
+    {
+      "id": "iliacus",
+      "ta2_id": "2597",
+      "latin_name": "Musculus iliacus",
+      "english_name": "Iliacus",
+      "fma_id": "FMA:22310",
+      "uberon_id": "UBERON:0001365",
+      "region": "pelvis",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "iliacus"
+      ],
+      "mesh_aliases": [
+        "Iliacus",
+        "Iliacus muscle"
+      ]
+    },
+    {
+      "id": "rectus_femoris",
+      "ta2_id": "2616",
+      "latin_name": "Musculus rectus femoris",
+      "english_name": "Rectus femoris",
+      "fma_id": "FMA:22431",
+      "uberon_id": "UBERON:0001378",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "rectus femoris",
+        "rec fem"
+      ],
+      "mesh_aliases": [
+        "Rectus femoris",
+        "Rectus femoris muscle"
+      ]
+    },
+    {
+      "id": "vastus_lateralis",
+      "ta2_id": "2617",
+      "latin_name": "Musculus vastus lateralis",
+      "english_name": "Vastus lateralis",
+      "fma_id": "FMA:22432",
+      "uberon_id": "UBERON:0001379",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "vastus lateralis",
+        "outer quad"
+      ],
+      "mesh_aliases": [
+        "Vastus lateralis",
+        "Vastus lateralis muscle"
+      ]
+    },
+    {
+      "id": "vastus_medialis",
+      "ta2_id": "2619",
+      "latin_name": "Musculus vastus medialis",
+      "english_name": "Vastus medialis",
+      "fma_id": "FMA:22433",
+      "uberon_id": "UBERON:0001381",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "vastus medialis",
+        "vmo",
+        "inner quad",
+        "teardrop muscle"
+      ],
+      "mesh_aliases": [
+        "Vastus medialis",
+        "Vastus medialis muscle"
+      ]
+    },
+    {
+      "id": "vastus_intermedius",
+      "ta2_id": "2618",
+      "latin_name": "Musculus vastus intermedius",
+      "english_name": "Vastus intermedius",
+      "fma_id": "FMA:22438",
+      "uberon_id": "UBERON:0001380",
+      "region": "thigh",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "vastus intermedius",
+        "deep quad"
+      ],
+      "mesh_aliases": [
+        "Vastus intermedius",
+        "Vastus intermedius muscle"
+      ]
+    },
+    {
+      "id": "sartorius",
+      "ta2_id": "2614",
+      "latin_name": "Musculus sartorius",
+      "english_name": "Sartorius",
+      "fma_id": "FMA:22353",
+      "uberon_id": "UBERON:0001376",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "sartorius",
+        "tailor muscle"
+      ],
+      "mesh_aliases": [
+        "Sartorius",
+        "Sartorius muscle"
+      ]
+    },
+    {
+      "id": "biceps_femoris",
+      "ta2_id": "2623",
+      "latin_name": "Musculus biceps femoris",
+      "english_name": "Biceps femoris",
+      "fma_id": "FMA:22356",
+      "uberon_id": "UBERON:0001374",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "biceps femoris",
+        "outer hamstring"
+      ],
+      "mesh_aliases": [
+        "Biceps femoris",
+        "Biceps femoris muscle"
+      ]
+    },
+    {
+      "id": "semitendinosus",
+      "ta2_id": "2626",
+      "latin_name": "Musculus semitendinosus",
+      "english_name": "Semitendinosus",
+      "fma_id": "FMA:22357",
+      "uberon_id": "UBERON:0001375",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "semitendinosus"
+      ],
+      "mesh_aliases": [
+        "Semitendinosus",
+        "Semitendinosus muscle"
+      ]
+    },
+    {
+      "id": "semimembranosus",
+      "ta2_id": "2627",
+      "latin_name": "Musculus semimembranosus",
+      "english_name": "Semimembranosus",
+      "fma_id": "FMA:22358",
+      "uberon_id": "UBERON:0001377",
+      "region": "thigh",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "semimembranosus"
+      ],
+      "mesh_aliases": [
+        "Semimembranosus",
+        "Semimembranosus muscle"
+      ]
+    },
+    {
+      "id": "gracilis",
+      "ta2_id": "2630",
+      "latin_name": "Musculus gracilis",
+      "english_name": "Gracilis",
+      "fma_id": "FMA:43896",
+      "uberon_id": "UBERON:0001383",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "gracilis"
+      ],
+      "mesh_aliases": [
+        "Gracilis",
+        "Gracilis muscle"
+      ]
+    },
+    {
+      "id": "adductor_longus",
+      "ta2_id": "2632",
+      "latin_name": "Musculus adductor longus",
+      "english_name": "Adductor longus",
+      "fma_id": "FMA:22441",
+      "uberon_id": "UBERON:0001384",
+      "region": "thigh",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "adductor longus",
+        "groin"
+      ],
+      "mesh_aliases": [
+        "Adductor longus",
+        "Adductor longus muscle"
+      ]
+    },
+    {
+      "id": "adductor_magnus",
+      "ta2_id": "2634",
+      "latin_name": "Musculus adductor magnus",
+      "english_name": "Adductor magnus",
+      "fma_id": "FMA:22443",
+      "uberon_id": "UBERON:0001386",
+      "region": "thigh",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "adductor magnus"
+      ],
+      "mesh_aliases": [
+        "Adductor magnus",
+        "Adductor magnus muscle"
+      ]
+    },
+    {
+      "id": "tibialis_anterior",
+      "ta2_id": "2641",
+      "latin_name": "Musculus tibialis anterior",
+      "english_name": "Tibialis anterior",
+      "fma_id": "FMA:22532",
+      "uberon_id": "UBERON:0001385",
+      "region": "leg",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "tibialis anterior",
+        "shin muscle",
+        "shin"
+      ],
+      "mesh_aliases": [
+        "Tibialis anterior",
+        "Tibialis anterior muscle"
+      ]
+    },
+    {
+      "id": "gastrocnemius",
+      "ta2_id": "2651",
+      "latin_name": "Musculus gastrocnemius",
+      "english_name": "Gastrocnemius",
+      "fma_id": "FMA:22541",
+      "uberon_id": "UBERON:0001388",
+      "region": "leg",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "gastrocnemius",
+        "gastroc",
+        "upper calf",
+        "calf"
+      ],
+      "mesh_aliases": [
+        "Gastrocnemius",
+        "Gastrocnemius muscle"
+      ]
+    },
+    {
+      "id": "soleus",
+      "ta2_id": "2654",
+      "latin_name": "Musculus soleus",
+      "english_name": "Soleus",
+      "fma_id": "FMA:22542",
+      "uberon_id": "UBERON:0001389",
+      "region": "leg",
+      "layer": "deep",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "soleus",
+        "deep calf"
+      ],
+      "mesh_aliases": [
+        "Soleus",
+        "Soleus muscle"
+      ]
+    },
+    {
+      "id": "fibularis_longus",
+      "ta2_id": "2647",
+      "latin_name": "Musculus fibularis longus",
+      "english_name": "Fibularis longus",
+      "fma_id": "FMA:22539",
+      "uberon_id": "UBERON:0001387",
+      "region": "leg",
+      "layer": "superficial",
+      "laterality_mode": "paired",
+      "sex": "both",
+      "synonyms": [
+        "peroneus longus",
+        "fibularis longus",
+        "outer calf"
+      ],
+      "mesh_aliases": [
+        "Fibularis longus",
+        "Peroneus longus",
+        "Fibularis longus muscle"
+      ]
+    }
+  ],
+  "groups": {
+    "quadriceps": {
+      "label": "Quadriceps femoris",
+      "ta2_id": "2615",
+      "synonyms": [
+        "quads",
+        "quad",
+        "quadriceps",
+        "quadriceps femoris",
+        "anterior thigh"
+      ],
+      "members": [
+        "rectus_femoris",
+        "vastus_lateralis",
+        "vastus_medialis",
+        "vastus_intermedius"
+      ]
+    },
+    "hamstrings": {
+      "label": "Hamstring muscles",
+      "ta2_id": "2622",
+      "synonyms": [
+        "hamstrings",
+        "hamstring",
+        "hams",
+        "posterior thigh"
+      ],
+      "members": [
+        "biceps_femoris",
+        "semitendinosus",
+        "semimembranosus"
+      ]
+    },
+    "adductors": {
+      "label": "Adductor muscles of thigh",
+      "ta2_id": "2629",
+      "synonyms": [
+        "adductors",
+        "inner thigh",
+        "hip adductors"
+      ],
+      "members": [
+        "gracilis",
+        "adductor_longus",
+        "adductor_magnus"
+      ]
+    },
+    "rotator_cuff": {
+      "label": "Rotator cuff",
+      "ta2_id": "2471",
+      "synonyms": [
+        "rotator cuff",
+        "cuff muscles",
+        "deep shoulder"
+      ],
+      "members": [
+        "supraspinatus",
+        "infraspinatus",
+        "teres_minor",
+        "subscapularis"
+      ]
+    },
+    "shoulder": {
+      "label": "Shoulder musculature",
+      "ta2_id": "2467",
+      "synonyms": [
+        "shoulders",
+        "shoulder muscles"
+      ],
+      "members": [
+        "deltoid",
+        "supraspinatus",
+        "infraspinatus",
+        "teres_minor",
+        "teres_major",
+        "subscapularis"
+      ]
+    },
+    "chest": {
+      "label": "Thoracic / pectoral musculature",
+      "ta2_id": "2309",
+      "synonyms": [
+        "chest muscles",
+        "pectoral muscles",
+        "pecs group"
+      ],
+      "members": [
+        "pectoralis_major",
+        "pectoralis_minor",
+        "serratus_anterior"
+      ]
+    },
+    "back": {
+      "label": "Back musculature",
+      "ta2_id": "2239",
+      "synonyms": [
+        "back",
+        "back muscles",
+        "dorsal muscles"
+      ],
+      "members": [
+        "trapezius",
+        "latissimus_dorsi",
+        "rhomboid_major",
+        "rhomboid_minor",
+        "levator_scapulae",
+        "iliocostalis",
+        "longissimus",
+        "spinalis"
+      ]
+    },
+    "erector_spinae": {
+      "label": "Erector spinae",
+      "ta2_id": "2257",
+      "synonyms": [
+        "erector spinae",
+        "spinal erectors",
+        "lower back"
+      ],
+      "members": [
+        "iliocostalis",
+        "longissimus",
+        "spinalis"
+      ]
+    },
+    "core": {
+      "label": "Abdominal wall / Core",
+      "ta2_id": "2348",
+      "synonyms": [
+        "core",
+        "abdominal muscles",
+        "abdomen",
+        "midsection"
+      ],
+      "members": [
+        "rectus_abdominis",
+        "external_oblique",
+        "internal_oblique",
+        "transversus_abdominis",
+        "quadratus_lumborum"
+      ]
+    },
+    "glutes": {
+      "label": "Gluteal muscles",
+      "ta2_id": "2600",
+      "synonyms": [
+        "glutes",
+        "gluteal muscles",
+        "gluteals",
+        "hip abductors"
+      ],
+      "members": [
+        "gluteus_maximus",
+        "gluteus_medius",
+        "gluteus_minimus",
+        "tensor_fasciae_latae"
+      ]
+    },
+    "hip_flexors": {
+      "label": "Iliopsoas & hip flexors",
+      "ta2_id": "2596",
+      "synonyms": [
+        "hip flexors",
+        "iliopsoas"
+      ],
+      "members": [
+        "psoas_major",
+        "iliacus",
+        "rectus_femoris",
+        "sartorius"
+      ]
+    },
+    "arms": {
+      "label": "Upper arm musculature",
+      "ta2_id": "2478",
+      "synonyms": [
+        "arms",
+        "upper arm",
+        "upper arms"
+      ],
+      "members": [
+        "biceps_brachii",
+        "brachialis",
+        "coracobrachialis",
+        "triceps_brachii"
+      ]
+    },
+    "forearms": {
+      "label": "Forearm musculature",
+      "ta2_id": "2489",
+      "synonyms": [
+        "forearms",
+        "forearm muscles"
+      ],
+      "members": [
+        "brachioradialis",
+        "flexor_carpi_radialis",
+        "extensor_digitorum"
+      ]
+    },
+    "calves": {
+      "label": "Triceps surae (calves)",
+      "ta2_id": "2650",
+      "synonyms": [
+        "calves",
+        "triceps surae",
+        "posterior leg"
+      ],
+      "members": [
+        "gastrocnemius",
+        "soleus"
+      ]
+    },
+    "posterior_chain": {
+      "label": "Posterior chain",
+      "ta2_id": "custom:posterior_chain",
+      "synonyms": [
+        "posterior chain"
+      ],
+      "members": [
+        "trapezius",
+        "latissimus_dorsi",
+        "iliocostalis",
+        "longissimus",
+        "gluteus_maximus",
+        "biceps_femoris",
+        "semitendinosus",
+        "semimembranosus",
+        "gastrocnemius",
+        "soleus"
+      ]
+    },
+    "full_body": {
+      "label": "Full-body superficial musculature",
+      "ta2_id": "2010",
+      "synonyms": [
+        "full body",
+        "all muscles",
+        "entire body",
+        "ecorche",
+        "\u00e9corch\u00e9",
+        "whole body"
+      ],
+      "members": [
+        "sternocleidomastoid",
+        "pectoralis_major",
+        "serratus_anterior",
+        "trapezius",
+        "latissimus_dorsi",
+        "deltoid",
+        "biceps_brachii",
+        "triceps_brachii",
+        "brachioradialis",
+        "rectus_abdominis",
+        "external_oblique",
+        "gluteus_maximus",
+        "gluteus_medius",
+        "rectus_femoris",
+        "vastus_lateralis",
+        "vastus_medialis",
+        "sartorius",
+        "biceps_femoris",
+        "semitendinosus",
+        "gracilis",
+        "tibialis_anterior",
+        "gastrocnemius",
+        "soleus",
+        "fibularis_longus"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "clip_start_m": 0.05,
+  "clip_end_m": 100.0,
+  "lens_mm": 50.0,
+  "presets": {
+    "orbit": {
+      "start_deg": 0.0,
+      "end_deg": 360.0,
+      "description": "Full 360-degree anatomical turntable"
+    },
+    "anterior": {
+      "start_deg": 0.0,
+      "end_deg": 0.0,
+      "description": "Static frontal anatomical position"
+    },
+    "posterior": {
+      "start_deg": 180.0,
+      "end_deg": 180.0,
+      "description": "Static dorsal/back view"
+    },
+    "lateral_left": {
+      "start_deg": 90.0,
+      "end_deg": 90.0,
+      "description": "Left sagittal profile"
+    },
+    "lateral_right": {
+      "start_deg": -90.0,
+      "end_deg": -90.0,
+      "description": "Right sagittal profile"
+    },
+    "three_quarter": {
+      "start_deg": -35.0,
+      "end_deg": 35.0,
+      "description": "Slow anterior three-quarter sweep"
+    },
+    "zoom": {
+      "start_deg": -15.0,
+      "end_deg": 15.0,
+      "description": "Target-centered bounding-box zoom-in"
+    }
+  },
+  "resolutions": {
+    "1080p": [
+      1920,
+      1080
+    ],
+    "4k": [
+      3840,
+      2160
+    ],
+    "shorts_1080p": [
+      1080,
+      1920
+    ],
+    "preview_720p": [
+      1280,
+      720
+    ]
+  }
+}
