@@ -162,8 +162,15 @@ def run_peel_and_project(args: argparse.Namespace) -> dict:
             lat_tag = " (R)"
         label = f"{s['english_name']}{lat_tag}"
         for mname in s.get("meshes", []):
+            mlabel = label
+            if not lat_tag:  # bilateral structure: tag each mesh by its .l/.r suffix so labels differ
+                suffix = mname.strip().lower()[-2:]
+                if suffix == ".l":
+                    mlabel = f"{s['english_name']} (L)"
+                elif suffix == ".r":
+                    mlabel = f"{s['english_name']} (R)"
             mesh_to_meta[mname.strip().lower()] = {
-                "label": label,
+                "label": mlabel,
                 "ta2_id": s.get("ta2_id"),
                 "latin_name": s.get("latin_name"),
                 "layer": s.get("layer"),

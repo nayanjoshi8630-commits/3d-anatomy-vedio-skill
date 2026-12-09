@@ -34,8 +34,8 @@ def segments_intersect(p1, p2, p3, p4) -> bool:
 def solve_column_slots(anchors: list[dict], res_y: int, top_pad: float, bottom_pad: float, min_gap: float) -> list[dict]:
     """Assign vertically ordered non-overlapping label Y positions in O(n log n) time.
 
-    Sorting anchors by Y guarantees monotone po-leader / horizontal-elbow order
-    with zero leader-line crossings within the column.
+    Slots are ordered by anchor Y; crossings that remain because anchors differ in X are
+    removed afterwards by untangle_side() (swap-based, terminates at zero crossings).
     """
     if not anchors:
         return []
@@ -65,6 +65,50 @@ def solve_column_slots(anchors: list[dict], res_y: int, top_pad: float, bottom_p
     for a, ly in zip(ordered, ys):
         results.append({**a, "label_y": round(ly, 2)})
     return results
+
+
+def enforce_gap(items: list[dict], res_y: int, top_pad: float, bottom_pad: float, min_gap: float) -> None:
+    """Re-separate label slots after temporal damping so pills never overlap or leave the frame."""
+    if not items:
+        return
+    order = sorted(items, key=lambda it: it["label_pos"][1])
+    n = len(order)
+    gap = min(min_gap, max(res_y - top_pad - bottom_pad, 1.0) / max(n, 1))
+    ys = []
+    for i, it in enumerate(order):
+        y = max(top_pad, min(res_y - bottom_pad, it["label_pos"][1]))
+        if i > 0 and y < ys[i - 1] + gap:
+            y = ys[i - 1] + gap
+        ys.append(y)
+    overflow = ys[-1] - (res_y - bottom_pad)
+    if overflow > 0:
+        ys[-1] -= overflow
+        for i in range(n - 2, -1, -1):
+            if ys[i] > ys[i + 1] - gap:
+                ys[i] = ys[i + 1] - gap
+    for it, y in zip(order, ys):
+        y = round(y, 2)
+        it["elbow"][1] = it["label_pos"][1] = y
+
+
+def untangle_side(items: list[dict], max_passes: int = 200) -> None:
+    """Swap label slots of crossing leaders until none cross.
+
+    All elbows of one side share an X, so swapping the slot Ys of two crossing
+    anchor->elbow segments strictly shortens their total length; this terminates.
+    """
+    for _ in range(max_passes):
+        changed = False
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = items[i], items[j]
+                if segments_intersect(a["anchor"], a["elbow"], b["anchor"], b["elbow"]):
+                    ya, yb = a["elbow"][1], b["elbow"][1]
+                    a["elbow"][1] = a["label_pos"][1] = yb
+                    b["elbow"][1] = b["label_pos"][1] = ya
+                    changed = True
+        if not changed:
+            return
 
 
 def compute_frame_layout(
@@ -114,6 +158,13 @@ def compute_frame_layout(
                 }
             )
 
+    for side in ("left", "right"):
+        side_items = [p for p in placed if p["side"] == side]
+        enforce_gap(side_items, res_y, top_pad, bottom_pad, min_gap)
+        untangle_side(side_items)
+    for p in placed:  # keep temporal damping state consistent with the final slots
+        prev_positions[p["mesh_name"]] = p["label_pos"][1]
+
     # Verify zero leader-line crossings across all placed labels
     crossings = 0
     for i in range(len(placed)):
@@ -139,14 +190,33 @@ def composite_frame_pillow(frame_path: str, out_path: str, placed: list[dict], f
     overlay = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
+    def load_font(size: int):
+        try:
+            if font_path and os.path.exists(font_path):
+                return ImageFont.truetype(font_path, size)
+            return ImageFont.truetype("DejaVuSans-Bold.ttf", size)
+        except Exception:
+            return ImageFont.load_default()
+
     font_size = max(18, int(h * 0.022)) * ss
-    try:
-        if font_path and os.path.exists(font_path):
-            font = ImageFont.truetype(font_path, font_size)
-        else:
-            font = ImageFont.truetype("DejaVuSans-Bold.ttf", font_size)
-    except Exception:
-        font = ImageFont.load_default()
+    font = load_font(font_size)
+    # Shrink (never below 12 px) until every pill fits between the frame edge and its label column
+    edge = 8 * ss
+    min_size = 12 * ss
+    while font_size > min_size:
+        fits = True
+        for item in placed:
+            bb = draw.textbbox((0, 0), item["label"], font=font)
+            need = (bb[2] - bb[0]) + 24 * ss
+            lx = item["label_pos"][0] * ss
+            room = (lx - edge) if item["side"] == "left" else (w * ss - edge - lx)
+            if need > room:
+                fits = False
+                break
+        if fits:
+            break
+        font_size -= ss
+        font = load_font(font_size)
 
     line_w = max(2, int(h * 0.0022)) * ss
     dot_r = max(4, int(h * 0.0045)) * ss

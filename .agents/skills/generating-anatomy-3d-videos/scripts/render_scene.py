@@ -7,6 +7,11 @@ Run via Blender (note strict left-to-right CLI flag order):
     --resolved-json output/resolved.json \
     --camera orbit --frames 120 --fps 30 \
     --output-dir output/frames
+
+Layer-peeled / labeled jobs use three stages so peel shaders survive rendering:
+  1. ... --setup-only --save-blend output/scene.blend       (materials, lights, animated camera)
+  2. blender -b output/scene.blend -P scripts/peel_and_project.py -- ... --save-blend output/scene_peeled.blend
+  3. ... --input output/scene_peeled.blend --prepared --output-dir output/frames   (renders as-is)
 """
 
 import argparse
@@ -84,7 +89,28 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="Render only a single heaviest frame index (1-based) to verify VRAM & framing before full batch.",
     )
     parser.add_argument("--output-dir", required=True, help="Directory for output PNG frames and render_manifest.json.")
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--save-blend",
+        default=None,
+        help="Save the fully configured scene (materials, lighting, animated camera) to this .blend before rendering.",
+    )
+    parser.add_argument(
+        "--setup-only",
+        action="store_true",
+        help="Configure and save the scene (requires --save-blend) without rendering any frames.",
+    )
+    parser.add_argument(
+        "--prepared",
+        action="store_true",
+        help="Render a .blend saved by --save-blend (optionally peeled by peel_and_project.py) exactly as-is: "
+        "no material reset, lighting or camera rebuild. Frame range comes from the scene.",
+    )
+    args = parser.parse_args(argv)
+    if args.setup_only and not args.save_blend:
+        parser.error("--setup-only requires --save-blend")
+    if args.setup_only and args.prepared:
+        parser.error("--setup-only and --prepared are mutually exclusive")
+    return args
 
 
 def load_target_meshes(args: argparse.Namespace) -> tuple[set[str], dict | None]:
@@ -340,6 +366,49 @@ def setup_camera_rig(scene, preset: str, focus_center, focus_radius: float, fram
     return cam_obj, dist
 
 
+def render_prepared(args: argparse.Namespace, bpy, in_path: str, meshes: list) -> dict:
+    """Render an already-configured scene without touching materials, lights or camera."""
+    scene = bpy.context.scene
+    if os.path.splitext(in_path)[1].lower() != ".blend":
+        raise ValueError("--prepared requires a .blend saved by --save-blend.")
+    if scene.camera is None:
+        raise RuntimeError("--prepared scene has no camera; build it first with --setup-only --save-blend.")
+    engine_info = configure_render_engine(scene, args.engine, args.cycles_device, args.samples)
+    out_dir = os.path.abspath(args.output_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    total_frames = scene.frame_end - scene.frame_start + 1
+    if args.test_frame is not None:
+        scene.frame_set(args.test_frame)
+        scene.render.filepath = os.path.join(out_dir, f"test_frame_{args.test_frame:04d}.png")
+        bpy.ops.render.render(write_still=True)
+        rendered_mode = "single_test_frame"
+    else:
+        scene.render.filepath = os.path.join(out_dir, "frame_")
+        bpy.ops.render.render(animation=True)
+        rendered_mode = "animation_sequence"
+    highlighted = sorted(
+        o.name for o in meshes if any(m is not None and m.name.startswith("HighlightMusclePBR") for m in o.data.materials)
+    )
+    manifest = {
+        "schema_version": "1.0.0",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": rendered_mode,
+        "prepared_scene": True,
+        "input_asset": os.path.basename(in_path),
+        "resolution": [scene.render.resolution_x, scene.render.resolution_y],
+        "fps": scene.render.fps,
+        "frames": 1 if args.test_frame is not None else total_frames,
+        "camera_preset": "prepared",
+        "engine": engine_info,
+        "highlighted_meshes": highlighted,
+        "output_dir": out_dir,
+    }
+    manifest_path = os.path.join(out_dir, "render_manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+    return {"status": "ok", "manifest": manifest_path, "summary": manifest}
+
+
 def run_render(args: argparse.Namespace) -> dict:
     import bpy
 
@@ -359,6 +428,9 @@ def run_render(args: argparse.Namespace) -> dict:
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     if not meshes:
         raise RuntimeError("No mesh objects loaded from input anatomy file.")
+
+    if args.prepared:
+        return render_prepared(args, bpy, in_path, meshes)
 
     targets_lower, resolved_meta = load_target_meshes(args)
 
@@ -414,6 +486,22 @@ def run_render(args: argparse.Namespace) -> dict:
     out_dir = os.path.abspath(args.output_dir)
     os.makedirs(out_dir, exist_ok=True)
     scene.render.filepath = os.path.join(out_dir, "frame_")
+    scene.frame_start = 1
+    scene.frame_end = args.frames
+
+    if args.save_blend:
+        saved = os.path.abspath(args.save_blend)
+        os.makedirs(os.path.dirname(saved), exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=saved, compress=True)
+        if args.setup_only:
+            return {
+                "status": "ok",
+                "mode": "setup_only",
+                "scene_blend": saved,
+                "frames": args.frames,
+                "highlighted_meshes": sorted(o.name for o in highlighted_objs),
+                "next": "blender -b <scene.blend> -P scripts/peel_and_project.py -- ... then render with --prepared",
+            }
 
     if args.test_frame is not None:
         scene.frame_set(args.test_frame)

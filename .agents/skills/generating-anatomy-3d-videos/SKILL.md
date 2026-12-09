@@ -46,20 +46,28 @@ blender -b --python-exit-code 1 -P scripts/apply_motion.py --   --anatomy assets
 - Verify the tool chain offline with `python3 scripts/apply_motion.py --self-test` (needs `pip install bpy` or Blender).
 
 ### Step 4: Headless 3D Render (Test Frame First, Then Sequence)
+Static pose, no peeling (single stage):
 ```bash
 # Heaviest-frame VRAM & framing dry run:
 blender -b --python-exit-code 1 -P scripts/render_scene.py --   --input assets/<sex>_musculature.glb --resolved-json output/resolved.json   --camera orbit --resolution 1080p --test-frame 1 --output-dir output/test
-
 # Full PNG sequence render:
 blender -b --python-exit-code 1 -P scripts/render_scene.py --   --input assets/<sex>_musculature.glb --resolved-json output/resolved.json   --camera orbit --resolution 1080p --frames 120 --fps 30 --output-dir output/frames
 ```
-*(Use `--resolution 4k` when scenes contain thin colored vascular/muscle callout lines. For motion jobs pass `--input output/<job_id>.blend` and `--frames` from Step 3b.)*
+For motion jobs use `--input output/<job_id>.blend` and `--frames` from Step 3b. Use `--resolution 4k` for thin callout lines.
 
 ### Step 5: Layer Peeling, Ray-Cast Occlusion & Non-Crossing 2D Labels
-If `needs_layer_peeling` is `true` in `output/resolved.json`, peel overlying superficial muscles via `scripts/peel_and_project.py` (see `references/labeling_and_peeling_guide.md`), then project and composite 2× supersampled labels:
+If `needs_layer_peeling` is `true` (or any label would sit behind fascia), use three stages so the peel shaders survive rendering. `render_scene.py` otherwise resets all materials, and `peel_and_project.py` needs a scene that already has a camera:
 ```bash
+# 5a. Build the scene (materials, lights, animated camera) without rendering:
+blender -b --python-exit-code 1 -P scripts/render_scene.py --   --input <asset.glb|job.blend> --resolved-json output/resolved.json --camera lateral_left   --frames N --resolution 1080p --setup-only --save-blend output/scene.blend --output-dir output/frames
+# 5b. Peel superficial layers and compute per-frame label anchors (run on the saved scene):
+PEEL=$(python3 scripts/list_peel_candidates.py --inventory assets/mesh_inventory_<sex>.json)
+blender -b output/scene.blend --python-exit-code 1 -P scripts/peel_and_project.py --   --resolved-json output/resolved.json --peel-meshes "$PEEL" --peel-mode fade --peel-start 10 --peel-end 40   --frames N --output-json output/anchors.json --save-blend output/scene_peeled.blend
+# 5c. Render the peeled scene as-is (add --test-frame K first), then composite labels:
+blender -b --python-exit-code 1 -P scripts/render_scene.py --   --input output/scene_peeled.blend --prepared --output-dir output/frames
 python3 scripts/layout_labels.py   --anchors output/anchors.json   --frames-dir output/frames   --output-dir output/labeled_frames
 ```
+Anchors with `visible: false` are not labeled, so labels appear only once their muscle is exposed. See `references/labeling_and_peeling_guide.md`.
 
 ### Step 6: Color-Accurate BT.709 Encode & Fail-Closed QA Gate
 ```bash

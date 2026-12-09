@@ -120,7 +120,31 @@ def check_label_layout() -> dict:
         assert res.returncode == 0, res.stderr
         out = json.loads(res.stdout)
         assert out["total_leader_crossings"] == 0
+        # Stress: clustered anchors across many frames, with temporal damping
+        import random
+        rnd = random.Random(7)
+        frames = {}
+        for fi in range(1, 41):
+            frames[str(fi)] = [
+                {"mesh_name": f"m{k}", "label": f"Muscle {k}", "ta2_id": str(k),
+                 "x": 900 + rnd.randint(-120, 120), "y": 500 + rnd.randint(-150, 150),
+                 "depth": 2.0, "visible": True} for k in range(9)
+            ]
+        stress = os.path.join(tmpdir, "stress.json")
+        with open(stress, "w", encoding="utf-8") as f:
+            json.dump({"schema_version": "1.0.0", "resolution": [1920, 1080], "total_frames": 40, "frames": frames}, f)
+        res = subprocess.run([sys.executable, layout_script, "--anchors", stress], capture_output=True, text=True, check=False)
+        assert res.returncode == 0, res.stderr
+        assert json.loads(res.stdout)["total_leader_crossings"] == 0
         return out
+
+
+def check_render_flags() -> dict:
+    res = subprocess.run([sys.executable, os.path.join(SCRIPT_DIR, "render_scene.py"), "--help"], capture_output=True, text=True, check=False)
+    text = res.stdout + res.stderr
+    missing = [f for f in ("--save-blend", "--setup-only", "--prepared") if f not in text]
+    assert not missing, f"render_scene.py missing flags: {missing}"
+    return {"flags": "ok"}
 
 
 def check_orchestration() -> dict:
@@ -175,6 +199,7 @@ def main() -> int:
         "scripts_verified": check_scripts(),
         "dual_sex_resolution": check_dual_sex_resolution(),
         "label_layout": check_label_layout(),
+        "render_flags": check_render_flags(),
         "orchestration": check_orchestration(),
         "apply_motion_self_test": check_apply_motion_selftest(),
     }
